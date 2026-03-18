@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote_address" resource="checkout">
+        <column xsi:type="varchar" name="nowpost_pickup_id" nullable="true" length="255" comment="NowPost Pickup ID"/>
+        <column xsi:type="text" name="nowpost_pickup_name" nullable="true" comment="NowPost Pickup Name"/>
+        <column xsi:type="text" name="nowpost_pickup_address" nullable="true" comment="NowPost Pickup Address"/>
+        <column xsi:type="decimal" name="nowpost_pickup_fee" nullable="true" precision="12" scale="4" comment="NowPost Pickup Fee"/>
+        <column xsi:type="varchar" name="nowpost_pickup_currency" nullable="true" length="8" comment="NowPost Pickup Currency"/>
+        <column xsi:type="varchar" name="nowpost_pickup_eta" nullable="true" length="255" comment="NowPost Pickup ETA"/>
+        <column xsi:type="text" name="nowpost_pickup_data" nullable="true" comment="NowPost Pickup Data"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="varchar" name="nowpost_pickup_id" nullable="true" length="255" comment="NowPost Pickup ID"/>
+        <column xsi:type="text" name="nowpost_pickup_name" nullable="true" comment="NowPost Pickup Name"/>
+        <column xsi:type="text" name="nowpost_pickup_address" nullable="true" comment="NowPost Pickup Address"/>
+        <column xsi:type="decimal" name="nowpost_pickup_fee" nullable="true" precision="12" scale="4" comment="NowPost Pickup Fee"/>
+        <column xsi:type="varchar" name="nowpost_pickup_currency" nullable="true" length="8" comment="NowPost Pickup Currency"/>
+        <column xsi:type="varchar" name="nowpost_pickup_eta" nullable="true" length="255" comment="NowPost Pickup ETA"/>
+        <column xsi:type="text" name="nowpost_pickup_data" nullable="true" comment="NowPost Pickup Data"/>
+        <column xsi:type="varchar" name="nowpost_sync_status" nullable="true" length="32" comment="NowPost Sync Status"/>
+        <column xsi:type="text" name="nowpost_sync_error" nullable="true" comment="NowPost Sync Error"/>
+        <column xsi:type="varchar" name="nowpost_order_id" nullable="true" length="255" comment="NowPost Order ID"/>
+        <column xsi:type="varchar" name="nowpost_order_number" nullable="true" length="255" comment="NowPost Order Number"/>
+    </table>
+</schema>

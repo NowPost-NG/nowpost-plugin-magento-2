@@ -1,0 +1,56 @@
+<!-- ko if: isVisible() -->
+<div
+  class="nowpost-pudo-container"
+  data-bind="css: {'nowpost-required': requiresSelection() && !hasSelection()}"
+>
+  <!-- ko ifnot: hasSelection() -->
+  <div class="nowpost-choose-btn-wrapper">
+    <button
+      type="button"
+      class="nowpost-choose-btn"
+      data-bind="click: openWidget, text: buttonLabel()"
+    ></button>
+  </div>
+  <!-- /ko -->
+  <!-- ko if: hasSelection() -->
+  <div class="nowpost-selected-info">
+    <div
+      class="nowpost-selected-point-name"
+      data-bind="text: selectedPointName()"
+    ></div>
+    <div
+      class="nowpost-selected-point-address"
+      data-bind="text: selectedPointAddress()"
+    ></div>
+    <div
+      class="nowpost-selected-fee"
+      data-bind="text: selectedFeeDisplay()"
+    ></div>
+    <!-- ko if: selectedEta() -->
+    <div class="nowpost-selected-eta" data-bind="text: selectedEta()"></div>
+    <!-- /ko -->
+
+    <div class="nowpost-change-btn-wrapper">
+      <button
+        type="button"
+        class="nowpost-change-btn"
+        data-bind="click: openWidget"
+      >
+        Change
+      </button>
+    </div>
+  </div>
+  <!-- /ko -->
+  <!-- ko ifnot: hasSelection() -->
+  <!-- ko if: requiresSelection() -->
+  <div class="nowpost-required-note">
+    Selection required for this shipping method
+  </div>
+  <!-- /ko -->
+  <!-- /ko -->
+  <div
+    class="nowpost-widget-container"
+    data-bind="visible: isWidgetOpen()"
+  ></div>
+</div>
+<!-- /ko -->

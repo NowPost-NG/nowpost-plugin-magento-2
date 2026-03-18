@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * NowPost Click & Collect — Admin Order View Layout Update
+ *
+ * Adds the NowPost pickup info block to the order view page.
+ * Renders in the 'order_additional_info' container which Magento
+ * places in the order details section.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="order_additional_info">
+            <block class="NowPost\ClickCollect\Block\Adminhtml\Order\PickupInfo"
+                   name="nowpost_pickup_info"
+                   template="NowPost_ClickCollect::order/pickup-info.phtml"
+                   after="-"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,125 @@
+<?php
+/**
+ * NowPost Click & Collect — Admin Order Pickup Info
+ *
+ * @var \NowPost\ClickCollect\Block\Adminhtml\Order\PickupInfo $block
+ */
+
+if (!$block->hasPickupData()) {
+    return;
+}
+
+$syncStatus     = $block->getSyncStatus();
+$syncError      = $block->getSyncError();
+$nowpostOrderId = $block->getNowpostOrderId();
+$nowpostNumber  = $block->getNowpostOrderNumber();
+$pickupName     = $block->getPickupName();
+$pickupAddress  = $block->getPickupAddress();
+$pickupId       = $block->getPickupId();
+$pickupFee      = $block->getFormattedPickupFee();
+$pickupEta      = $block->getPickupEta();
+?>
+
+<div style="margin-bottom: 20px;">
+    <?php // ── Sync Status Panel ── ?>
+    <div style="
+        border-left: 4px solid #3b82f6;
+        background: #eff6ff;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        border-radius: 0 4px 4px 0;
+    ">
+        <h3 style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a5f;">
+            NowPost Sync Status
+        </h3>
+        <table style="border-collapse: collapse; width: 100%;">
+            <tbody>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">Status</td>
+                    <td style="padding: 4px 0; color: #374151;">
+                        <?php
+                        $statusColors = [
+                            'success' => ['bg' => '#dcfce7', 'text' => '#166534', 'label' => 'Success'],
+                            'failed'  => ['bg' => '#fee2e2', 'text' => '#991b1b', 'label' => 'Failed'],
+                            'pending' => ['bg' => '#fef3c7', 'text' => '#92400e', 'label' => 'Pending'],
+                            'skipped' => ['bg' => '#f3f4f6', 'text' => '#6b7280', 'label' => 'Skipped'],
+                        ];
+                        $s = $statusColors[$syncStatus] ?? ['bg' => '#f3f4f6', 'text' => '#6b7280', 'label' => ucfirst($syncStatus ?: 'Unknown')];
+                        ?>
+                        <span style="
+                            display: inline-block;
+                            padding: 2px 10px;
+                            border-radius: 12px;
+                            font-size: 12px;
+                            font-weight: 600;
+                            background: <?= $block->escapeHtmlAttr($s['bg']) ?>;
+                            color: <?= $block->escapeHtmlAttr($s['text']) ?>;
+                        "><?= $block->escapeHtml($s['label']) ?></span>
+                    </td>
+                </tr>
+                <?php if ($nowpostOrderId !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">NowPost Order ID</td>
+                    <td style="padding: 4px 0; color: #374151; font-family: monospace; font-size: 13px;"><?= $block->escapeHtml($nowpostOrderId) ?></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($nowpostNumber !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">NowPost Order #</td>
+                    <td style="padding: 4px 0; color: #374151; font-weight: 600;"><?= $block->escapeHtml($nowpostNumber) ?></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($syncError !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #991b1b; white-space: nowrap; vertical-align: top; width: 140px;">Error</td>
+                    <td style="padding: 4px 0; color: #991b1b;"><?= $block->escapeHtml($syncError) ?></td>
+                </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+
+    <?php // ── Pickup Info Panel ── ?>
+    <div style="
+        border-left: 4px solid #10b981;
+        background: #ecfdf5;
+        padding: 12px 16px;
+        border-radius: 0 4px 4px 0;
+    ">
+        <h3 style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #064e3b;">
+            Pickup Point Details
+        </h3>
+        <table style="border-collapse: collapse; width: 100%;">
+            <tbody>
+                <?php if ($pickupName !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">Name</td>
+                    <td style="padding: 4px 0; color: #374151;"><?= $block->escapeHtml($pickupName) ?></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($pickupAddress !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">Address</td>
+                    <td style="padding: 4px 0; color: #374151;"><?= $block->escapeHtml($pickupAddress) ?></td>
+                </tr>
+                <?php endif; ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">Pickup ID</td>
+                    <td style="padding: 4px 0; color: #374151; font-family: monospace; font-size: 13px;"><?= $block->escapeHtml($pickupId) ?></td>
+                </tr>
+                <?php if ($pickupFee !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">Fee</td>
+                    <td style="padding: 4px 0; color: #374151; font-weight: 600;"><?= $block->escapeHtml($pickupFee) ?></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($pickupEta !== ''): ?>
+                <tr>
+                    <td style="padding: 4px 12px 4px 0; font-weight: 600; color: #374151; white-space: nowrap; vertical-align: top; width: 140px;">ETA</td>
+                    <td style="padding: 4px 0; color: #374151;"><?= $block->escapeHtml($pickupEta) ?></td>
+                </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>

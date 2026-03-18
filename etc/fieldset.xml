@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:DataObject/etc/fieldset.xsd">
+    <!-- Map quote address NowPost attributes to order during checkout conversion -->
+    <scope id="global">
+        <fieldset id="sales_convert_quote_address">
+            <field name="nowpost_pickup_id">
+                <aspect name="to_order" targetField="nowpost_pickup_id"/>
+            </field>
+            <field name="nowpost_pickup_fee">
+                <aspect name="to_order" targetField="nowpost_pickup_fee"/>
+            </field>
+            <field name="nowpost_pickup_currency">
+                <aspect name="to_order" targetField="nowpost_pickup_currency"/>
+            </field>
+            <field name="nowpost_pickup_name">
+                <aspect name="to_order" targetField="nowpost_pickup_name"/>
+            </field>
+            <field name="nowpost_pickup_address">
+                <aspect name="to_order" targetField="nowpost_pickup_address"/>
+            </field>
+            <field name="nowpost_pickup_eta">
+                <aspect name="to_order" targetField="nowpost_pickup_eta"/>
+            </field>
+            <field name="nowpost_pickup_data">
+                <aspect name="to_order" targetField="nowpost_pickup_data"/>
+            </field>
+        </fieldset>
+    </scope>
+</config>

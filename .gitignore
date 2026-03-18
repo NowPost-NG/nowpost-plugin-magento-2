@@ -1,0 +1,96 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+api/bin
+
+# Cache and logs
+.turbo
+.cache/
+.eslintcache
+.npm
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env*.local
+.env*.legacy
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+*.pem
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+.temp/
+
+# Misc
+.DS_Store
+Thumbs.db
+todo.md
+
+# Terraform
+.terraform/
+*.tfvars
+*.tfvars.json
+*.tfvars.yaml
+*.tfvars.yml
+*.tfvars.sh
+*.tfvars.bash
+
+# Other stuff
+*.pem
+*.crt
+*.key
+*.csr
+*.csr.pem
+*.csr.pem.crt
+*-key.json
+
+.vscode/
+
+# generated graphql types
+**/graphql/types.ts
+
+
+# Generated plugin downloads
+apps/website/public/downloads/
+*.zip
+
+
+.sisyphus
+
+package.json
+package-lock.json

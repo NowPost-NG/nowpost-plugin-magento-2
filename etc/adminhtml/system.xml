@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="carriers">
+            <group id="nowpost_pudo" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>NowPost Click &amp; Collect</label>
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>carriers/nowpost_pudo/active</config_path>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Method Title</label>
+                    <config_path>carriers/nowpost_pudo/title</config_path>
+                </field>
+                <field id="token" translate="label comment" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Widget Token</label>
+                    <comment>Get your token from the NowPost merchant portal</comment>
+                    <config_path>carriers/nowpost_pudo/token</config_path>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="production_mode" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Production Mode</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>carriers/nowpost_pudo/production_mode</config_path>
+                </field>
+                <field id="require_selection" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Require Pickup Selection</label>
+                    <comment>If Yes, customer must select a pickup point before placing order</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>carriers/nowpost_pudo/require_selection</config_path>
+                </field>
+                <field id="accent_color" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accent Color</label>
+                    <comment>Hex color code (e.g. #8b5cf6)</comment>
+                    <config_path>carriers/nowpost_pudo/accent_color</config_path>
+                </field>
+                <field id="logo_url" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Logo URL</label>
+                    <comment>URL to your logo image displayed in the widget</comment>
+                    <config_path>carriers/nowpost_pudo/logo_url</config_path>
+                </field>
+                <field id="marker_url" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Map Marker URL</label>
+                    <comment>URL to a custom map marker icon</comment>
+                    <config_path>carriers/nowpost_pudo/marker_url</config_path>
+                </field>
+                <field id="initial_zoom" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Initial Map Zoom</label>
+                    <comment>Zoom level 1-20 (default: 11 for city view)</comment>
+                    <validate>validate-digits-range digits-range-1-20</validate>
+                    <config_path>carriers/nowpost_pudo/initial_zoom</config_path>
+                </field>
+                <field id="sallowspecific" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Applicable Countries</label>
+                    <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+                    <config_path>carriers/nowpost_pudo/sallowspecific</config_path>
+                </field>
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Specific Countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <config_path>carriers/nowpost_pudo/specificcountry</config_path>
+                    <depends>
+                        <field id="sallowspecific">1</field>
+                    </depends>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                    <config_path>carriers/nowpost_pudo/sort_order</config_path>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

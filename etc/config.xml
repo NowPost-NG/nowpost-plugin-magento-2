@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <nowpost_pudo>
+                <active>0</active>
+                <title>Pickup via NowPost</title>
+                <name>Click &amp; Collect</name>
+                <price>0</price>
+                <production_mode>0</production_mode>
+                <require_selection>1</require_selection>
+                <token></token>
+                <accent_color></accent_color>
+                <logo_url></logo_url>
+                <marker_url></marker_url>
+                <initial_zoom></initial_zoom>
+                <sallowspecific>0</sallowspecific>
+                <specificcountry></specificcountry>
+                <sort_order>100</sort_order>
+                <model>NowPost\ClickCollect\Model\Carrier\NowPostPudo</model>
+            </nowpost_pudo>
+        </carriers>
+    </default>
+</config>

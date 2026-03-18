@@ -1,0 +1,55 @@
+name: nowpost-magento
+
+services:
+  db:
+    container_name: nowpost-db
+    image: ${DB_IMAGE:-mariadb:10.6}
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-magento}
+      MARIADB_DATABASE: ${DB_NAME:-magento}
+      MARIADB_USER: ${DB_USER:-magento}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-magento}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  search:
+    container_name: nowpost-search
+    image: ${SEARCH_IMAGE:-opensearchproject/opensearch:2.19.1}
+    environment:
+      - discovery.type=single-node
+      - "OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m"
+      - DISABLE_SECURITY_PLUGIN=true
+    volumes:
+      - search_data:/usr/share/opensearch/data
+
+  magento:
+    container_name: nowpost-magento
+    image: ${MAGENTO_IMAGE:-nowpost-magento-dev:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PHP_BASE_IMAGE: ${PHP_BASE_IMAGE:-php:8.3-apache}
+        MAGENTO_VERSION: ${MAGENTO_VERSION:-2.4.8-p3}
+    ports:
+      - "8080:80"
+    environment:
+      - PAYSTACK_TEST_PK=${PAYSTACK_TEST_PK}
+      - PAYSTACK_TEST_SK=${PAYSTACK_TEST_SK}
+      - NOWPOST_WIDGET_TOKEN=${NOWPOST_WIDGET_TOKEN:-}
+      - DB_HOST=${DB_HOST:-db}
+      - DB_NAME=${DB_NAME:-magento}
+      - DB_USER=${DB_USER:-magento}
+      - DB_PASSWORD=${DB_PASSWORD:-magento}
+      - SEARCH_HOST=${SEARCH_HOST:-search}
+      - SEARCH_PORT=${SEARCH_PORT:-9200}
+      - BASE_URL=${BASE_URL:-http://localhost:8080}
+    volumes:
+      - ..:/var/www/html/app/code/NowPost/ClickCollect
+    depends_on:
+      - db
+      - search
+
+volumes:
+  db_data:
+  search_data:

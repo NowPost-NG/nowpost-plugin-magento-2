@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_quote_remove_item">
+        <observer name="nowpost_clear_pickup_on_item_remove" instance="NowPost\ClickCollect\Observer\ClearQuotePickupOnCartChange"/>
+    </event>
+    <event name="checkout_cart_update_items_after">
+        <observer name="nowpost_clear_pickup_on_cart_update" instance="NowPost\ClickCollect\Observer\ClearQuotePickupOnCartChange"/>
+    </event>
+    <event name="controller_action_predispatch">
+        <observer name="nowpost_clear_pickup_on_non_checkout_navigation" instance="NowPost\ClickCollect\Observer\ClearQuotePickupOnCartChange"/>
+    </event>
+</config>

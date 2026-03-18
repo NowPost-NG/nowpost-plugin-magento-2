@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_order_place_after">
+        <observer name="nowpost_save_order_pickup_data" instance="NowPost\ClickCollect\Observer\SaveOrderPickupData" />
+        <observer name="nowpost_sync_order_to_api_place_after" instance="NowPost\ClickCollect\Observer\SyncOrderToApi" />
+    </event>
+    <event name="email_order_set_template_vars_before">
+        <observer name="nowpost_add_pickup_to_email_vars" instance="NowPost\ClickCollect\Observer\AddPickupToEmailVars" />
+    </event>
+</config>
