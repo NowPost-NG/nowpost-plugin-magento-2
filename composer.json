@@ -1,7 +1,7 @@
 {
   "name": "nowpost/module-click-collect",
   "description": "NowPost Click & Collect shipping method for Magento 2 — PUDO pickup point selection at checkout",
-  "version": "0.0.2",
+  "version": "0.0.4",
   "type": "magento2-module",
   "license": "proprietary",
   "require": {
