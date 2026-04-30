@@ -252,7 +252,7 @@ class Config
     public function getApiBaseUrl(?int $storeId = null): string
     {
         return $this->isProductionMode($storeId)
-            ? 'https://api.nowpost.com'
-            : 'https://api.staging.nowpost.com';
+            ? 'https://api.nowpost.com/api/v1'
+            : 'https://api.staging.nowpost.com/api/v1';
     }
 }
